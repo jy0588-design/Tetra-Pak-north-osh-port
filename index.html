@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>職業安全衛生教育訓練課程查詢平台（北區單一廠區版）</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#152a45',
+                        },
+                        brand: {
+                            DEFAULT: '#1e3a8a',
+                            dark: '#172554',
+                            light: '#2563eb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-slate-900 via-brand-dark to-indigo-900 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 p-2.5 rounded-xl shadow-inner shrink-0 border border-blue-400/30">
+                        <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+                            職業安全衛生教育訓練課程查詢平台（北區單一廠區版）
+                        </h1>
+                        <div class="flex flex-wrap items-center gap-2 mt-1">
+                            <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-blue-100 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/15">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-300"></i>
+                                單一廠區｜北區跨縣市（新竹・桃園・新北・台北）
+                            </span>
+                            <span id="cloudStatusBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-700/80 text-slate-200 border border-slate-500/50">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                                本機預設資料
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btnOpenCloudModal" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors bg-indigo-600/90 hover:bg-indigo-500 text-white border border-indigo-400/40 shadow-sm">
+                        <i data-lucide="cloud" class="w-4 h-4"></i>
+                        <span>雲端同步設定</span>
+                    </button>
+                    <a href="https://trains.osha.gov.tw/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors bg-sky-600/90 hover:bg-sky-500 text-white border border-sky-400/40 shadow-sm">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        <span>職安署官方訓練網</span>
+                    </a>
+                    <button id="btnExportCSV" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>匯出 CSV</span>
+                    </button>
+                    <button id="btnOpenAddModal" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition-colors border border-blue-400/40">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>新增自訂課程</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        
+        <!-- KPI Summary Cards -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">符合條件課程數</p>
+                    <p class="text-2xl sm:text-3xl font-bold text-brand mt-1" id="kpiTotal">0</p>
+                </div>
+                <div class="bg-blue-50 p-3 rounded-xl text-brand">
+                    <i data-lucide="book-open" class="w-6 h-6"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">初訓課程 (取得證照)</p>
+                    <p class="text-2xl sm:text-3xl font-bold text-emerald-600 mt-1" id="kpiInitial">0</p>
+                </div>
+                <div class="bg-emerald-50 p-3 rounded-xl text-emerald-600">
+                    <i data-lucide="award" class="w-6 h-6"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">複訓課程 (在職訓練)</p>
+                    <p class="text-2xl sm:text-3xl font-bold text-indigo-600 mt-1" id="kpiRefresher">0</p>
+                </div>
+                <div class="bg-indigo-50 p-3 rounded-xl text-indigo-600">
+                    <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">涵蓋訓練機構數</p>
+                    <p class="text-2xl sm:text-3xl font-bold text-sky-600 mt-1" id="kpiProviders">0</p>
+                </div>
+                <div class="bg-sky-50 p-3 rounded-xl text-sky-600">
+                    <i data-lucide="landmark" class="w-6 h-6"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Multi-Criteria Filter Panel -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-4">
+                <div class="flex items-center gap-2 text-slate-800 font-bold text-base sm:text-lg">
+                    <i data-lucide="sliders-horizontal" class="w-5 h-5 text-brand-light"></i>
+                    <span>多維度篩選條件</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btnToggleBookmarks" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200">
+                        <i data-lucide="bookmark" class="w-3.5 h-3.5 text-amber-500"></i>
+                        <span>只顯示追蹤清單</span>
+                        <span id="bookmarkCountBadge" class="ml-0.5 bg-amber-500 text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+                    </button>
+                    <button id="btnResetFilters" class="text-xs sm:text-sm text-slate-500 hover:text-brand font-medium inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        重設篩選
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Keyword Search -->
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">關鍵字搜尋 (課程名稱 / 代碼 / 機構 / 地址 / 備註)</label>
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="filterKeyword" placeholder="例如：堆高機、甲種、有機溶劑、中壢、新莊..." 
+                            class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-light/30 focus:border-brand-light">
+                    </div>
+                </div>
+
+                <!-- County -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">開課縣市</label>
+                    <select id="filterCounty" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-light/30 focus:border-brand-light">
+                        <option value="">全部縣市</option>
+                        <option value="新竹市">新竹市</option>
+                        <option value="新竹縣">新竹縣</option>
+                        <option value="桃園市">桃園市</option>
+                        <option value="新北市">新北市</option>
+                        <option value="台北市">台北市</option>
+                    </select>
+                </div>
+
+                <!-- Training Type -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">訓練類別</label>
+                    <select id="filterType" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-light/30 focus:border-brand-light">
+                        <option value="">全部 (初訓 + 複訓)</option>
+                        <option value="初訓">初訓</option>
+                        <option value="複訓">複訓</option>
+                    </select>
+                </div>
+
+                <!-- Category -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">課程分類</label>
+                    <select id="filterCategory" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-light/30 focus:border-brand-light">
+                        <option value="">全部分類</option>
+                        <option value="證照/管理人員">證照/管理人員</option>
+                        <option value="作業主管">作業主管</option>
+                        <option value="特殊作業/危險性機械">特殊作業/危險性機械</option>
+                        <option value="急救/防火/一般安全衛生">急救/防火/一般安全衛生</option>
+                    </select>
+                </div>
+
+                <!-- Provider -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">訓練機構</label>
+                    <select id="filterProvider" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-light/30 focus:border-brand-light">
+                        <option value="">全部訓練機構</option>
+                    </select>
+                </div>
+
+                <!-- Schedule / Time Slot -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">開課時段</label>
+                    <select id="filterSchedule" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-light/30 focus:border-brand-light">
+                        <option value="">全部時段</option>
+                        <option value="平日班">平日班</option>
+                        <option value="假日班">假日班</option>
+                        <option value="夜間班">夜間班</option>
+                    </select>
+                </div>
+
+                <!-- Status -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">報名狀態</label>
+                    <select id="filterStatus" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-light/30 focus:border-brand-light">
+                        <option value="">全部狀態</option>
+                        <option value="開放報名">開放報名</option>
+                        <option value="即將額滿">即將額滿</option>
+                        <option value="候補中">候補中</option>
+                        <option value="已額滿">已額滿</option>
+                    </select>
+                </div>
+
+                <!-- Date Range -->
+                <div class="sm:col-span-2 lg:col-span-2 grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">開課日期 (起)</label>
+                        <input type="date" id="filterDateStart" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-light/30 focus:border-brand-light">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">開課日期 (迄)</label>
+                        <input type="date" id="filterDateEnd" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-light/30 focus:border-brand-light">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="text-sm font-medium text-slate-600">
+                    共找到 <strong id="resultCount" class="text-brand text-base">0</strong> 筆課程
+                </span>
+                <span id="bookmarkFilterPill" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+                    <i data-lucide="bookmark" class="w-3 h-3"></i>
+                    僅顯示追蹤清單
+                    <button id="btnClearBookmarkFilter" class="ml-1 hover:text-amber-950 font-bold">&times;</button>
+                </span>
+            </div>
+
+            <div class="flex items-center bg-white border border-slate-200 rounded-lg p-1 shadow-sm">
+                <button id="btnViewCard" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors bg-brand text-white">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    卡片檢視
+                </button>
+                <button id="btnViewTable" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="table" class="w-4 h-4"></i>
+                    表格檢視
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Container: Card View -->
+        <section id="cardViewContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Dynamically rendered -->
+        </section>
+
+        <!-- Results Container: Table View -->
+        <section id="tableViewContainer" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold text-xs uppercase tracking-wider">
+                            <th class="px-4 py-3.5 w-10 text-center">追蹤</th>
+                            <th class="px-4 py-3.5">訓練類別</th>
+                            <th class="px-4 py-3.5">課程名稱 / 分類</th>
+                            <th class="px-4 py-3.5">訓練機構 &amp; 縣市</th>
+                            <th class="px-4 py-3.5">開課日期 / 時數</th>
+                            <th class="px-4 py-3.5">費用 / 狀態</th>
+                            <th class="px-4 py-3.5 text-right">操作與報名</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="divide-y divide-slate-100">
+                        <!-- Dynamically rendered -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 py-14 px-6 text-center">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-slate-100 text-slate-400 mb-3">
+                <i data-lucide="search-x" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-700">找不到符合條件的課程</h3>
+            <p class="text-sm text-slate-500 mt-1">請嘗試放寬篩選條件、變更縣市，或清除關鍵字後重新查詢。</p>
+            <button id="btnEmptyReset" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-brand text-white hover:bg-brand-dark transition-colors">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                重設所有條件
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>© 2026 職業安全衛生教育訓練課程查詢平台（北區單一廠區版）</p>
+            <p>※ 實際開課日期、費用及名額請以各訓練機構官方公告為準。</p>
+        </div>
+    </footer>
+
+    <!-- Course Detail Modal -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto fade-in">
+            <div id="detailModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Add Custom Course Modal -->
+    <div id="addModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto fade-in">
+            <div class="sticky top-0 bg-brand text-white px-6 py-4 flex items-center justify-between z-10">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-sky-300"></i>
+                    <h2 class="text-lg font-bold">新增自訂課程</h2>
+                </div>
+                <button id="btnCloseAddModal" class="text-slate-300 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <form id="addCourseForm" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">課程代碼</label>
+                        <input type="text" id="newCode" placeholder="例如：NT-MGMT-01" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-light/30">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">訓練類別 <span class="text-red-500">*</span></label>
+                        <select id="newType" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                            <option value="初訓">初訓</option>
+                            <option value="複訓">複訓</option>
+                        </select>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">課程名稱 <span class="text-red-500">*</span></label>
+                        <input type="text" id="newName" required placeholder="例如：甲種職業安全衛生業務主管" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-light/30">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">課程分類 <span class="text-red-500">*</span></label>
+                        <select id="newCategory" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                            <option value="證照/管理人員">證照/管理人員</option>
+                            <option value="作業主管">作業主管</option>
+                            <option value="特殊作業/危險性機械">特殊作業/危險性機械</option>
+                            <option value="急救/防火/一般安全衛生">急救/防火/一般安全衛生</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">訓練機構 <span class="text-red-500">*</span></label>
+                        <input type="text" id="newProvider" required placeholder="例如：財團法人中國生產力中心" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">開課縣市 <span class="text-red-500">*</span></label>
+                        <select id="newCounty" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                            <option value="新竹市">新竹市</option>
+                            <option value="新竹縣">新竹縣</option>
+                            <option value="桃園市">桃園市</option>
+                            <option value="新北市">新北市</option>
+                            <option value="台北市">台北市</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">開課時段</label>
+                        <select id="newSchedule" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                            <option value="平日班">平日班</option>
+                            <option value="假日班">假日班</option>
+                            <option value="夜間班">夜間班</option>
+                        </select>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">上課地址 <span class="text-red-500">*</span></label>
+                        <input type="text" id="newAddress" required placeholder="例如：桃園市中壢區..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">開課日期 <span class="text-red-500">*</span></label>
+                        <input type="date" id="newStartDate" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">結訓日期 <span class="text-red-500">*</span></label>
+                        <input type="date" id="newEndDate" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">時數</label>
+                        <input type="text" id="newHours" value="6小時" placeholder="例如：18小時" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">費用</label>
+                        <input type="text" id="newFee" placeholder="例如：4200 或 3600 (含講義)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">報名狀態</label>
+                        <select id="newStatus" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                            <option value="開放報名">開放報名</option>
+                            <option value="即將額滿">即將額滿</option>
+                            <option value="候補中">候補中</option>
+                            <option value="已額滿">已額滿</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">聯絡電話</label>
+                        <input type="text" id="newPhone" placeholder="例如：03-577XXXX" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">報名網址 (URL) <span class="text-red-500">*</span></label>
+                        <input type="url" id="newUrl" required placeholder="https://..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+                    <button type="button" id="btnCancelAddModal" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-lg text-sm font-medium bg-brand hover:bg-brand-dark text-white shadow-sm transition-colors">儲存並加入清單</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cloud Sync (Google Sheets) Settings Modal -->
+    <div id="cloudModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto fade-in">
+            <div class="sticky top-0 bg-indigo-800 text-white px-6 py-4 flex items-center justify-between z-10">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="cloud-cog" class="w-5 h-5 text-indigo-200"></i>
+                    <h2 class="text-lg font-bold">Google 試算表雲端同步設定</h2>
+                </div>
+                <button id="btnCloseCloudModal" class="text-indigo-200 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 space-y-5 text-sm">
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-semibold text-indigo-700 block">目前資料來源狀態</span>
+                        <span id="cloudModalStatusText" class="text-sm font-bold text-slate-800">本機預設資料</span>
+                    </div>
+                    <span id="cloudModalLastSync" class="text-xs text-slate-500"></span>
+                </div>
+
+                <!-- Mode A: Read-only CSV -->
+                <div class="space-y-2 border border-slate-200 rounded-xl p-4">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">模式 A（唯讀同步）</span>
+                    </div>
+                    <label class="block text-xs font-semibold text-slate-700">Google 試算表「發佈到網路」的 CSV 網址</label>
+                    <input type="url" id="cloudCsvUrl" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" 
+                        class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        操作步驟：Google 試算表 →「檔案」→「共用」→「發佈到網路」→ 選擇「逗號分隔值 (.csv)」→ 複製網址貼上。
+                    </p>
+                </div>
+
+                <!-- Mode B: Read/Write GAS -->
+                <div class="space-y-2 border border-slate-200 rounded-xl p-4">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-xs font-bold">模式 B（雙向讀寫）</span>
+                    </div>
+                    <label class="block text-xs font-semibold text-slate-700">Google Apps Script (GAS) 網頁應用程式網址</label>
+                    <input type="url" id="cloudGasUrl" placeholder="https://script.google.com/macros/s/.../exec" 
+                        class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        支援 GET 讀取與 POST 新增。設定後，在「新增自訂課程」送出時會自動寫回 Google 試算表。
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <button type="button" id="btnExportTemplateCSV" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                        下載 Google 試算表範本 CSV
+                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btnResetCloudConfig" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 border border-slate-200 transition-colors">
+                            恢復預設資料
+                        </button>
+                        <button type="button" id="btnSyncNow" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            儲存並立即同步
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600">
+                    <strong>分享自動連線：</strong>在網址後方加上參數，同仁打開即可自動連線同步：
+                    <ul class="list-disc list-inside mt-1 space-y-0.5 font-mono text-[10px] text-slate-500">
+                        <li>模式 A：<code>?csv=試算表CSV網址</code></li>
+                        <li>模式 B：<code>?api=GAS網頁應用程式網址</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 text-sm fade-in">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMessage">操作成功</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. Default Dataset (12 North Taiwan OSH Courses)
+        // ==========================================
+        const DEFAULT_COURSES = [
+            {
+                id: 'n-001',
+                code: 'HC-MGMT-01',
+                name: '甲種職業安全衛生業務主管',
+                type: '初訓',
+                category: '證照/管理人員',
+                provider: '中華民國工業安全衛生協會 (ISHA)',
+                county: '新竹市',
+                address: '新竹市東區光復路二段（新竹職訓中心鄰近區域）',
+                startDate: '2027-01-12',
+                endDate: '2027-01-18',
+                hours: '42小時',
+                schedule: '平日班',
+                fee: 6800,
+                status: '開放報名',
+                phone: '03-577-0001',
+                url: 'https://www.isha.org.tw/',
+                notes: '需檢附相關學經歷證明文件、身分證影本、1吋照片3張。',
+                isCustom: false
+            },
+            {
+                id: 'n-002',
+                code: 'HC-SPEC-02',
+                name: '荷重在一公噸以上之堆高機操作人員',
+                type: '初訓',
+                category: '特殊作業/危險性機械',
+                provider: '社團法人中華產業協會 (CHIA)',
+                county: '新竹縣',
+                address: '新竹縣竹北市光明六路（竹北訓練場）',
+                startDate: '2027-01-23',
+                endDate: '2027-01-31',
+                hours: '18小時',
+                schedule: '假日班',
+                fee: 4800,
+                status: '即將額滿',
+                phone: '03-558-0002',
+                url: 'https://chia.org.tw/',
+                notes: '含術科實機練習，結訓後協助報考技術士檢定。',
+                isCustom: false
+            },
+            {
+                id: 'n-003',
+                code: 'TY-MGMT-01',
+                name: '職業安全衛生管理員（乙級技術士前置）',
+                type: '初訓',
+                category: '證照/管理人員',
+                provider: '財團法人中國生產力中心 (CPC)',
+                county: '桃園市',
+                address: '桃園市中壢區（中壢服務處訓練教室）',
+                startDate: '2027-02-06',
+                endDate: '2027-03-21',
+                hours: '115小時',
+                schedule: '假日班',
+                fee: 15000,
+                status: '開放報名',
+                phone: '03-425-0003',
+                url: 'https://www.cpc.org.tw/',
+                notes: '假日班適合在職人員進修，不影響平日廠務運作。',
+                isCustom: false
+            },
+            {
+                id: 'n-004',
+                code: 'TY-SUP-01',
+                name: '有機溶劑作業主管',
+                type: '初訓',
+                category: '作業主管',
+                provider: '中華民國工業安全衛生協會 (ISHA)',
+                county: '桃園市',
+                address: '桃園市龜山區（龜山工業區鄰近訓練中心）',
+                startDate: '2027-02-08',
+                endDate: '2027-02-10',
+                hours: '18小時',
+                schedule: '平日班',
+                fee: 4200,
+                status: '開放報名',
+                phone: '03-361-0004',
+                url: 'https://www.isha.org.tw/',
+                notes: '塗裝、清洗、化學品作業區必備主管證照。',
+                isCustom: false
+            },
+            {
+                id: 'n-005',
+                code: 'TY-SPEC-01',
+                name: '固定式起重機（天車）操作人員（3公噸以上）',
+                type: '初訓',
+                category: '特殊作業/危險性機械',
+                provider: '中國勞工安全衛生管理學會 (CSHM)',
+                county: '桃園市',
+                address: '桃園市桃園區復興路',
+                startDate: '2027-02-15',
+                endDate: '2027-02-19',
+                hours: '38小時',
+                schedule: '平日班',
+                fee: 6500,
+                status: '候補中',
+                phone: '03-339-0005',
+                url: 'https://www.cshm.org.tw/',
+                notes: '含學科與術科實機操作訓練。',
+                isCustom: false
+            },
+            {
+                id: 'n-006',
+                code: 'NT-SUP-01',
+                name: '缺氧作業主管（局限空間）',
+                type: '初訓',
+                category: '作業主管',
+                provider: '中華民國勞工安全衛生教育協會',
+                county: '新北市',
+                address: '新北市新莊區中正路（新莊訓練中心）',
+                startDate: '2027-02-22',
+                endDate: '2027-02-24',
+                hours: '18小時',
+                schedule: '平日班',
+                fee: 3800,
+                status: '開放報名',
+                phone: '02-2998-0006',
+                url: 'https://www.aosh.org.tw/',
+                notes: '儲槽、污水池、管線等局限空間作業監工必備。',
+                isCustom: false
+            },
+            {
+                id: 'n-007',
+                code: 'NT-GEN-01',
+                name: '急救人員（含CPR+AED實作）',
+                type: '初訓',
+                category: '急救/防火/一般安全衛生',
+                provider: '財團法人中國生產力中心 (CPC)',
+                county: '新北市',
+                address: '新北市汐止區新台五路一段（汐止總部）',
+                startDate: '2027-03-03',
+                endDate: '2027-03-05',
+                hours: '16小時',
+                schedule: '平日班',
+                fee: 2800,
+                status: '即將額滿',
+                phone: '02-2698-2989',
+                url: 'https://www.cpc.org.tw/',
+                notes: '請穿著輕便褲裝以利 CPR 實作演練。',
+                isCustom: false
+            },
+            {
+                id: 'n-008',
+                code: 'TP-GEN-01',
+                name: '防火管理人初訓班',
+                type: '初訓',
+                category: '急救/防火/一般安全衛生',
+                provider: '中國勞工安全衛生管理學會 (CSHM)',
+                county: '台北市',
+                address: '台北市大安區信義路三段',
+                startDate: '2027-03-11',
+                endDate: '2027-03-12',
+                hours: '12小時',
+                schedule: '平日班',
+                fee: 3000,
+                status: '已額滿',
+                phone: '02-2701-0008',
+                url: 'https://www.cshm.org.tw/',
+                notes: '目前名額已滿，可電話洽詢候補梯次。',
+                isCustom: false
+            },
+            {
+                id: 'n-009',
+                code: 'TP-MGMT-02',
+                name: '乙種職業安全衛生業務主管在職教育訓練',
+                type: '複訓',
+                category: '證照/管理人員',
+                provider: '中華民國工業安全衛生協會 (ISHA)',
+                county: '台北市',
+                address: '台北市中正區羅斯福路',
+                startDate: '2027-03-17',
+                endDate: '2027-03-17',
+                hours: '6小時',
+                schedule: '平日班',
+                fee: 1400,
+                status: '開放報名',
+                phone: '02-2392-0009',
+                url: 'https://www.isha.org.tw/',
+                notes: '每 2 年須完成 6 小時在職複訓，請攜帶原結業證書影本。',
+                isCustom: false
+            },
+            {
+                id: 'n-010',
+                code: 'HC-SUP-02',
+                name: '有害作業主管在職教育訓練（有機/特化/粉塵/缺氧）',
+                type: '複訓',
+                category: '作業主管',
+                provider: '中華民國勞工安全衛生教育協會',
+                county: '新竹市',
+                address: '新竹市北區東大路二段',
+                startDate: '2027-03-24',
+                endDate: '2027-03-24',
+                hours: '6小時',
+                schedule: '平日班',
+                fee: 1300,
+                status: '開放報名',
+                phone: '03-532-0010',
+                url: 'https://www.aosh.org.tw/',
+                notes: '每 3 年須接受 6 小時在職教育訓練。',
+                isCustom: false
+            },
+            {
+                id: 'n-011',
+                code: 'NT-SPEC-02',
+                name: '堆高機操作人員在職教育訓練',
+                type: '複訓',
+                category: '特殊作業/危險性機械',
+                provider: '社團法人中華產業協會 (CHIA)',
+                county: '新北市',
+                address: '新北市三重區重新路五段',
+                startDate: '2027-04-08',
+                endDate: '2027-04-08',
+                hours: '3小時',
+                schedule: '夜間班',
+                fee: 900,
+                status: '開放報名',
+                phone: '02-2995-0011',
+                url: 'https://chia.org.tw/',
+                notes: '夜間班方便日間產線人員下班後進修，每 3 年須複訓一次。',
+                isCustom: false
+            },
+            {
+                id: 'n-012',
+                code: 'TP-GEN-02',
+                name: '急救人員在職教育訓練',
+                type: '複訓',
+                category: '急救/防火/一般安全衛生',
+                provider: '財團法人中國生產力中心 (CPC)',
+                county: '台北市',
+                address: '台北市大同區承德路二段（承德訓練中心）',
+                startDate: '2027-04-17',
+                endDate: '2027-04-17',
+                hours: '3小時',
+                schedule: '假日班',
+                fee: 950,
+                status: '開放報名',
+                phone: '02-2555-5525',
+                url: 'https://www.cpc.org.tw/',
+                notes: '急救人員每 3 年須接受 3 小時複訓。',
+                isCustom: false
+            }
+        ];
+
+        // ==========================================
+        // 2. Formatting & Security Helpers
+        // ==========================================
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatDate(raw) {
+            if (!raw) return '';
+            const s = String(raw).trim();
+            if (s.includes('T')) {
+                return s.split('T')[0];
+            }
+            return s.replace(/\//g, '-');
+        }
+
+        function formatDateRange(start, end) {
+            const s = formatDate(start);
+            const e = formatDate(end);
+            if (!s && !e) return '待公告';
+            if (s && (!e || s === e)) return escapeHtml(s);
+            if (!s && e) return escapeHtml(e);
+            return `${escapeHtml(s)} ~ ${escapeHtml(e)}`;
+        }
+
+        function formatFee(raw) {
+            if (raw === null || raw === undefined) return '洽詢機構';
+            let str = String(raw).trim();
+            if (!str) return '洽詢機構';
+            if (/NT\$\s*/i.test(str)) return str;
+            const pureNum = str.replace(/,/g, '');
+            if (/^\d+(\.\d+)?$/.test(pureNum)) {
+                return 'NT$ ' + Number(pureNum).toLocaleString('en-US');
+            }
+            if (/\d/.test(str) && !/免費|洽詢|另計/.test(str)) {
+                return str.replace(/(\d{1,3}(?:,\d{3})*|\d+)/, (m) => {
+                    const n = Number(m.replace(/,/g, ''));
+                    return 'NT$ ' + n.toLocaleString('en-US');
+                });
+            }
+            return str;
+        }
+
+        // ==========================================
+        // 3. State Management
+        // ==========================================
+        const STORAGE_KEYS = {
+            CUSTOM_COURSES: 'north_osh_portal_custom_courses_v1',
+            BOOKMARKS: 'north_osh_portal_bookmarks_v1',
+            CLOUD_CSV_URL: 'north_osh_portal_cloud_csv_url_v1',
+            CLOUD_GAS_URL: 'north_osh_portal_cloud_gas_url_v1'
+        };
+
+        let courses = [];
+        let bookmarks = [];
+        let viewMode = 'card'; // 'card' | 'table'
+        let showOnlyBookmarks = false;
+        let cloudCsvUrl = '';
+        let cloudGasUrl = '';
+        let cloudMode = 'local'; // 'local' | 'csv' | 'gas'
+
+        function normalizeCourse(item, idx = 0, fallbackIdPrefix = 'course') {
+            const startDate = formatDate(item.startDate || item['開課日期'] || '');
+            const endDate = formatDate(item.endDate || item['結訓日期'] || '') || startDate;
+            return {
+                id: item.id || item.ID || `${fallbackIdPrefix}-${idx}`,
+                code: item.code || item['課程代碼'] || '',
+                name: item.name || item['課程名稱'] || '(未命名課程)',
+                type: item.type || item['訓練類別'] || '初訓',
+                category: item.category || item['課程分類'] || '證照/管理人員',
+                provider: item.provider || item['訓練機構'] || '',
+                county: item.county || item['縣市'] || item['開課縣市'] || '',
+                address: item.address || item['上課地址'] || '',
+                startDate,
+                endDate,
+                hours: item.hours || item['時數'] || '6小時',
+                schedule: item.schedule || item['開課時段'] || '平日班',
+                fee: formatFee(item.fee !== undefined ? item.fee : item['費用']),
+                status: item.status || item['報名狀態'] || '開放報名',
+                phone: item.phone || item['聯絡電話'] || '',
+                url: item.url || item['報名網址'] || 'https://trains.osha.gov.tw/',
+                notes: item.notes || item['備註'] || '',
+                isCustom: Boolean(item.isCustom)
+            };
+        }
+
+        function loadState() {
+            let customCourses = [];
+            try {
+                const savedCustom = localStorage.getItem(STORAGE_KEYS.CUSTOM_COURSES);
+                if (savedCustom) {
+                    customCourses = JSON.parse(savedCustom).map((c, i) => normalizeCourse({ ...c, isCustom: true }, i, 'custom'));
+                }
+            } catch (e) { console.error('Failed to load custom courses', e); }
+
+            try {
+                const savedBookmarks = localStorage.getItem(STORAGE_KEYS.BOOKMARKS);
+                if (savedBookmarks) bookmarks = JSON.parse(savedBookmarks);
+            } catch (e) { console.error('Failed to load bookmarks', e); }
+
+            try {
+                cloudCsvUrl = localStorage.getItem(STORAGE_KEYS.CLOUD_CSV_URL) || '';
+                cloudGasUrl = localStorage.getItem(STORAGE_KEYS.CLOUD_GAS_URL) || '';
+            } catch (e) { console.error('Failed to load cloud settings', e); }
+
+            const params = new URLSearchParams(window.location.search);
+            const paramCsv = params.get('csv');
+            const paramApi = params.get('api');
+            if (paramApi) {
+                cloudGasUrl = paramApi.trim();
+                localStorage.setItem(STORAGE_KEYS.CLOUD_GAS_URL, cloudGasUrl);
+            } else if (paramCsv) {
+                cloudCsvUrl = paramCsv.trim();
+                localStorage.setItem(STORAGE_KEYS.CLOUD_CSV_URL, cloudCsvUrl);
+            }
+
+            courses = [...customCourses, ...DEFAULT_COURSES.map((c, i) => normalizeCourse(c, i, 'n'))];
+            updateCloudStatusUI('local');
+        }
+
+        function updateCloudStatusUI(mode, extraText = '') {
+            cloudMode = mode;
+            const badge = document.getElementById('cloudStatusBadge');
+            const modalText = document.getElementById('cloudModalStatusText');
+            const lastSyncEl = document.getElementById('cloudModalLastSync');
+
+            if (mode === 'gas') {
+                badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-100 border border-emerald-400/50';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>已連線 Google 試算表 (雙向讀寫)`;
+                if (modalText) modalText.textContent = '已連線 Google 試算表（模式 B：雙向讀寫）';
+            } else if (mode === 'csv') {
+                badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-sky-500/20 text-sky-100 border border-sky-400/50';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sky-300"></span>已連線 Google 試算表 (唯讀)`;
+                if (modalText) modalText.textContent = '已連線 Google 試算表（模式 A：唯讀同步）';
+            } else if (mode === 'syncing') {
+                badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-100 border border-amber-400/50';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>同步中...`;
+                if (modalText) modalText.textContent = '正在連線同步 Google 試算表...';
+            } else {
+                badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-700/80 text-slate-200 border border-slate-500/50';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>本機預設資料`;
+                if (modalText) modalText.textContent = '本機預設資料（尚未連線雲端）';
+            }
+            if (lastSyncEl && extraText) lastSyncEl.textContent = extraText;
+        }
+
+        function parseCSVText(text) {
+            const rows = [];
+            let currentRow = [];
+            let currentVal = '';
+            let inQuotes = false;
+            const cleanText = text.replace(/^\uFEFF/, '');
+            for (let i = 0; i < cleanText.length; i++) {
+                const ch = cleanText[i];
+                const next = cleanText[i + 1];
+                if (inQuotes) {
+                    if (ch === '"' && next === '"') { currentVal += '"'; i++; }
+                    else if (ch === '"') { inQuotes = false; }
+                    else { currentVal += ch; }
+                } else {
+                    if (ch === '"') { inQuotes = true; }
+                    else if (ch === ',') { currentRow.push(currentVal.trim()); currentVal = ''; }
+                    else if (ch === '\r' || ch === '\n') {
+                        if (ch === '\r' && next === '\n') i++;
+                        currentRow.push(currentVal.trim());
+                        if (currentRow.some(v => v !== '')) rows.push(currentRow);
+                        currentRow = [];
+                        currentVal = '';
+                    } else { currentVal += ch; }
+                }
+            }
+            if (currentVal !== '' || currentRow.length > 0) {
+                currentRow.push(currentVal.trim());
+                if (currentRow.some(v => v !== '')) rows.push(currentRow);
+            }
+            return rows;
+        }
+
+        function mapSheetRowToCourse(headers, row, idx) {
+            const obj = {};
+            headers.forEach((h, i) => {
+                if (h) obj[h] = row[i] !== undefined ? String(row[i]).trim() : '';
+            });
+            return normalizeCourse(obj, idx, 'sheet');
+        }
+
+        async function syncFromCloud(showSuccessToast = true) {
+            const nowStr = '最後同步：' + new Date().toLocaleTimeString('zh-TW', { hour12: false });
+            if (cloudGasUrl) {
+                try {
+                    updateCloudStatusUI('syncing');
+                    const res = await fetch(cloudGasUrl);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const json = await res.json();
+                    const list = Array.isArray(json) ? json : (json.data || json.courses || []);
+                    if (list.length > 0) {
+                        courses = list.map((item, idx) => normalizeCourse(item, idx, 'gas'));
+                        populateProviderDropdown();
+                        render();
+                        updateCloudStatusUI('gas', nowStr);
+                        if (showSuccessToast) showToast(`已從 GAS 同步 ${courses.length} 筆雲端課程`);
+                        return;
+                    }
+                    throw new Error('試算表尚無資料');
+                } catch (err) {
+                    console.error('GAS sync failed:', err);
+                    updateCloudStatusUI('local', '同步失敗，已保留本機資料');
+                    showToast('GAS 同步失敗，請確認網址與部署權限');
+                    return;
+                }
+            }
+
+            if (cloudCsvUrl) {
+                try {
+                    updateCloudStatusUI('syncing');
+                    const res = await fetch(cloudCsvUrl);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const text = await res.text();
+                    const rows = parseCSVText(text);
+                    if (rows.length >= 2) {
+                        const headers = rows[0].map(h => h.trim());
+                        courses = rows.slice(1).map((r, i) => mapSheetRowToCourse(headers, r, i));
+                        populateProviderDropdown();
+                        render();
+                        updateCloudStatusUI('csv', nowStr);
+                        if (showSuccessToast) showToast(`已從 Google 試算表同步 ${courses.length} 筆課程`);
+                        return;
+                    }
+                    throw new Error('CSV 內容為空');
+                } catch (err) {
+                    console.error('CSV sync failed:', err);
+                    updateCloudStatusUI('local', 'CSV 同步失敗，已保留本機資料');
+                    showToast('CSV 讀取失敗，請確認已發佈為 CSV 網址');
+                }
+            }
+        }
+
+        function exportTemplateCSV() {
+            const headers = ['課程代碼', '課程名稱', '訓練類別', '課程分類', '訓練機構', '縣市', '上課地址', '開課日期', '結訓日期', '時數', '開課時段', '費用', '報名狀態', '聯絡電話', '報名網址'];
+            const escapeCSV = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+            const rows = DEFAULT_COURSES.map(c => [
+                c.code || '', c.name, c.type, c.category,
+                c.provider, c.county, c.address, formatDate(c.startDate), formatDate(c.endDate),
+                c.hours, c.schedule, c.fee, c.status, c.phone || '', c.url
+            ].map(escapeCSV).join(','));
+            const csvContent = '\uFEFF' + [headers.map(escapeCSV).join(','), ...rows].join('\r\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', '北區職安衛課程_Google試算表範本.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('已下載 Google 試算表範本 CSV');
+        }
+
+        function saveCustomCourse(newCourse) {
+            let customCourses = [];
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.CUSTOM_COURSES);
+                if (saved) customCourses = JSON.parse(saved);
+            } catch (e) {}
+            customCourses.unshift(newCourse);
+            localStorage.setItem(STORAGE_KEYS.CUSTOM_COURSES, JSON.stringify(customCourses));
+            courses = [newCourse, ...courses];
+        }
+
+        function deleteCustomCourse(id) {
+            let customCourses = [];
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.CUSTOM_COURSES);
+                if (saved) customCourses = JSON.parse(saved);
+            } catch (e) {}
+            customCourses = customCourses.filter(c => c.id !== id);
+            localStorage.setItem(STORAGE_KEYS.CUSTOM_COURSES, JSON.stringify(customCourses));
+            courses = courses.filter(c => c.id !== id);
+            bookmarks = bookmarks.filter(bId => bId !== id);
+            localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(bookmarks));
+        }
+
+        function toggleBookmark(id) {
+            if (bookmarks.includes(id)) {
+                bookmarks = bookmarks.filter(bId => bId !== id);
+                showToast('已從追蹤清單移除');
+            } else {
+                bookmarks.push(id);
+                showToast('已加入追蹤清單');
+            }
+            localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(bookmarks));
+            updateBookmarkBadge();
+            render();
+        }
+
+        // ==========================================
+        // 4. UI Helpers & Badges
+        // ==========================================
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        function updateBookmarkBadge() {
+            document.getElementById('bookmarkCountBadge').textContent = bookmarks.length;
+        }
+
+        function populateProviderDropdown() {
+            const select = document.getElementById('filterProvider');
+            const currentVal = select.value;
+            const providers = [...new Set(courses.map(c => c.provider).filter(Boolean))].sort();
+            select.innerHTML = '<option value="">全部訓練機構</option>';
+            providers.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p;
+                opt.textContent = p;
+                select.appendChild(opt);
+            });
+            select.value = currentVal;
+        }
+
+        function getTypeBadge(type) {
+            if (type === '初訓') {
+                return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">初訓</span>`;
+            }
+            return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">複訓</span>`;
+        }
+
+        function getStatusBadge(status) {
+            switch (status) {
+                case '開放報名':
+                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>開放報名</span>`;
+                case '即將額滿':
+                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>即將額滿</span>`;
+                case '候補中':
+                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>候補中</span>`;
+                case '已額滿':
+                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>已額滿</span>`;
+                default:
+                    return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600">${escapeHtml(status)}</span>`;
+            }
+        }
+
+        // ==========================================
+        // 5. Filtering & Rendering
+        // ==========================================
+        function getFilteredCourses() {
+            const keyword = document.getElementById('filterKeyword').value.trim().toLowerCase();
+            const county = document.getElementById('filterCounty').value;
+            const type = document.getElementById('filterType').value;
+            const category = document.getElementById('filterCategory').value;
+            const provider = document.getElementById('filterProvider').value;
+            const schedule = document.getElementById('filterSchedule').value;
+            const status = document.getElementById('filterStatus').value;
+            const dateStart = document.getElementById('filterDateStart').value;
+            const dateEnd = document.getElementById('filterDateEnd').value;
+
+            return courses.filter(c => {
+                if (showOnlyBookmarks && !bookmarks.includes(c.id)) return false;
+                if (county && c.county !== county) return false;
+                if (type && c.type !== type) return false;
+                if (category && c.category !== category) return false;
+                if (provider && c.provider !== provider) return false;
+                if (schedule && c.schedule !== schedule) return false;
+                if (status && c.status !== status) return false;
+                const sDate = formatDate(c.startDate);
+                if (dateStart && sDate && sDate < dateStart) return false;
+                if (dateEnd && sDate && sDate > dateEnd) return false;
+                if (keyword) {
+                    const haystack = `${c.name} ${c.code} ${c.provider} ${c.county} ${c.address} ${c.notes} ${c.category}`.toLowerCase();
+                    if (!haystack.includes(keyword)) return false;
+                }
+                return true;
+            });
+        }
+
+        function updateKPIs(filtered) {
+            document.getElementById('kpiTotal').textContent = filtered.length;
+            document.getElementById('kpiInitial').textContent = filtered.filter(c => c.type === '初訓').length;
+            document.getElementById('kpiRefresher').textContent = filtered.filter(c => c.type === '複訓').length;
+            document.getElementById('kpiProviders').textContent = new Set(filtered.map(c => c.provider).filter(Boolean)).size;
+            document.getElementById('resultCount').textContent = filtered.length;
+        }
+
+        function render() {
+            const filtered = getFilteredCourses();
+            updateKPIs(filtered);
+
+            const cardContainer = document.getElementById('cardViewContainer');
+            const tableContainer = document.getElementById('tableViewContainer');
+            const tableBody = document.getElementById('tableBody');
+            const emptyState = document.getElementById('emptyState');
+
+            const bookmarkPill = document.getElementById('bookmarkFilterPill');
+            if (showOnlyBookmarks) bookmarkPill.classList.remove('hidden');
+            else bookmarkPill.classList.add('hidden');
+
+            if (filtered.length === 0) {
+                cardContainer.classList.add('hidden');
+                tableContainer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            if (viewMode === 'card') {
+                cardContainer.classList.remove('hidden');
+                tableContainer.classList.add('hidden');
+                cardContainer.innerHTML = filtered.map(c => {
+                    const isBookmarked = bookmarks.includes(c.id);
+                    return `
+                        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden fade-in">
+                            <div class="p-5 flex-1 flex flex-col">
+                                <div class="flex items-start justify-between gap-2 mb-3">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        ${getTypeBadge(c.type)}
+                                        ${getStatusBadge(c.status)}
+                                        ${c.isCustom ? '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-100 text-purple-700">自訂</span>' : ''}
+                                    </div>
+                                    <button onclick="toggleBookmark('${escapeHtml(c.id)}')" title="${isBookmarked ? '移除追蹤' : '加入追蹤'}"
+                                        class="p-1.5 rounded-lg transition-colors ${isBookmarked ? 'text-amber-500 bg-amber-50' : 'text-slate-400 hover:text-amber-500 hover:bg-slate-50'}">
+                                        <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-500' : ''}"></i>
+                                    </button>
+                                </div>
+
+                                <h3 class="text-base font-bold text-slate-800 leading-snug mb-1.5 cursor-pointer hover:text-brand-light transition-colors" onclick="openDetailModal('${escapeHtml(c.id)}')">
+                                    ${escapeHtml(c.name)}
+                                </h3>
+                                <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                                    <span class="text-xs font-medium text-slate-500">${escapeHtml(c.category)}</span>
+                                    ${c.code ? `<span class="text-[11px] font-mono text-slate-400">#${escapeHtml(c.code)}</span>` : ''}
+                                </div>
+
+                                <div class="space-y-2 text-xs text-slate-600 mt-auto">
+                                    <div class="flex items-start gap-2">
+                                        <i data-lucide="landmark" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>
+                                        <span class="font-medium text-slate-700">${escapeHtml(c.provider)}</span>
+                                    </div>
+                                    <div class="flex items-start gap-2">
+                                        <i data-lucide="map-pin" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                                        <span><strong>${escapeHtml(c.county)}</strong>｜${escapeHtml(c.address)}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="calendar" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                                        <span>${formatDateRange(c.startDate, c.endDate)} (${escapeHtml(c.hours)})</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="clock" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                                        <span>${escapeHtml(c.schedule)}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-[11px] text-slate-400 block">訓練費用</span>
+                                    <span class="text-sm font-bold text-brand">${escapeHtml(formatFee(c.fee))}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="openDetailModal('${escapeHtml(c.id)}')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 transition-colors">
+                                        詳細資訊
+                                    </button>
+                                    <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" 
+                                       class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-brand hover:bg-brand-dark transition-colors">
+                                        前往報名
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            } else {
+                cardContainer.classList.add('hidden');
+                tableContainer.classList.remove('hidden');
+                tableBody.innerHTML = filtered.map(c => {
+                    const isBookmarked = bookmarks.includes(c.id);
+                    return `
+                        <tr class="hover:bg-slate-50/80 transition-colors">
+                            <td class="px-4 py-3 text-center">
+                                <button onclick="toggleBookmark('${escapeHtml(c.id)}')" class="p-1 rounded ${isBookmarked ? 'text-amber-500' : 'text-slate-300 hover:text-amber-500'}">
+                                    <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-500' : ''}"></i>
+                                </button>
+                            </td>
+                            <td class="px-4 py-3 whitespace-nowrap">${getTypeBadge(c.type)}</td>
+                            <td class="px-4 py-3">
+                                <button onclick="openDetailModal('${escapeHtml(c.id)}')" class="font-bold text-slate-800 hover:text-brand-light text-left">${escapeHtml(c.name)}</button>
+                                <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(c.category)} ${c.code ? `· #${escapeHtml(c.code)}` : ''}</div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="font-medium text-slate-700">${escapeHtml(c.provider)}</div>
+                                <div class="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
+                                    <i data-lucide="map-pin" class="w-3 h-3 text-blue-600"></i>${escapeHtml(c.county)}
+                                </div>
+                            </td>
+                            <td class="px-4 py-3 whitespace-nowrap">
+                                <div class="text-slate-700 font-medium">${formatDateRange(c.startDate, c.endDate)}</div>
+                                <div class="text-xs text-slate-500">${escapeHtml(c.hours)} · ${escapeHtml(c.schedule)}</div>
+                            </td>
+                            <td class="px-4 py-3 whitespace-nowrap">
+                                <div class="font-bold text-brand text-xs sm:text-sm">${escapeHtml(formatFee(c.fee))}</div>
+                                <div class="mt-1">${getStatusBadge(c.status)}</div>
+                            </td>
+                            <td class="px-4 py-3 text-right whitespace-nowrap">
+                                <div class="inline-flex items-center gap-1.5">
+                                    <button onclick="openDetailModal('${escapeHtml(c.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-white border border-slate-200 hover:bg-slate-100">詳細</button>
+                                    <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-brand hover:bg-brand-dark">
+                                        報名 <i data-lucide="external-link" class="w-3 h-3"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 6. Detail Modal
+        // ==========================================
+        function openDetailModal(id) {
+            const c = courses.find(item => item.id === id);
+            if (!c) return;
+            const isBookmarked = bookmarks.includes(c.id);
+            const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address || c.county)}`;
+
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('detailModalContent');
+
+            content.innerHTML = `
+                <div class="bg-brand text-white px-6 py-5 flex items-start justify-between gap-4">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            ${getTypeBadge(c.type)}
+                            <span class="text-xs bg-white/15 px-2 py-0.5 rounded font-medium">${escapeHtml(c.category)}</span>
+                            ${c.code ? `<span class="text-xs text-blue-200 font-mono">#${escapeHtml(c.code)}</span>` : ''}
+                        </div>
+                        <h2 class="text-xl font-bold leading-snug">${escapeHtml(c.name)}</h2>
+                    </div>
+                    <button onclick="closeDetailModal()" class="text-slate-300 hover:text-white transition-colors shrink-0">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100 text-sm">
+                        <div>
+                            <span class="text-xs text-slate-400 block">訓練機構</span>
+                            <span class="font-bold text-slate-800">${escapeHtml(c.provider)}</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block">報名狀態 / 費用</span>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="font-bold text-brand">${escapeHtml(formatFee(c.fee))}</span>
+                                ${getStatusBadge(c.status)}
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block">開課日期與時數</span>
+                            <span class="font-medium text-slate-700">${formatDateRange(c.startDate, c.endDate)} (${escapeHtml(c.hours)})</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block">上課時段</span>
+                            <span class="font-medium text-slate-700">${escapeHtml(c.schedule)}</span>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <span class="text-xs text-slate-400 block">上課地點</span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mt-0.5">
+                                <span class="font-medium text-slate-700">${escapeHtml(c.county)}｜${escapeHtml(c.address)}</span>
+                                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline">
+                                    <i data-lucide="map" class="w-3.5 h-3.5"></i>Google 地圖
+                                </a>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <span class="text-xs text-slate-400 block">機構聯絡電話</span>
+                            <span class="font-medium text-slate-700">${escapeHtml(c.phone || '請參考官方網站')}</span>
+                        </div>
+                    </div>
+
+                    ${c.notes ? `
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                            <i data-lucide="file-text" class="w-4 h-4 text-blue-600"></i>課程備註與報名須知
+                        </h3>
+                        <p class="text-sm text-slate-600 bg-blue-50/70 border border-blue-100 rounded-xl p-3.5 leading-relaxed">${escapeHtml(c.notes)}</p>
+                    </div>` : ''}
+
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+                            <i data-lucide="check-square" class="w-4 h-4 text-emerald-600"></i>應備文件檢核清單
+                        </h3>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i>身分證正反面影本</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i>1吋脫帽半身照片 2~3 張</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i>在職證明或勞保投保明細</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i>${c.type === '複訓' ? '原結業證書或技術士證影本' : '最高學歷畢業證書影本 (視課程規定)'}</li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleBookmark('${escapeHtml(c.id)}'); openDetailModal('${escapeHtml(c.id)}');" 
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium border transition-colors ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                                <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-500 text-amber-500' : ''}"></i>
+                                ${isBookmarked ? '已加入追蹤' : '加入追蹤'}
+                            </button>
+                            ${c.isCustom ? `
+                                <button onclick="handleDeleteCustom('${escapeHtml(c.id)}')" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 border border-red-200 transition-colors">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>刪除
+                                </button>
+                            ` : ''}
+                        </div>
+                        <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold text-white bg-brand hover:bg-brand-dark shadow-sm transition-colors">
+                            前往報名
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <div class="text-right pt-1">
+                        <a href="https://trains.osha.gov.tw/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-blue-600 transition-colors">
+                            <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+                            連結異常？前往職安署官方訓練網查詢
+                        </a>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        function handleDeleteCustom(id) {
+            deleteCustomCourse(id);
+            closeDetailModal();
+            populateProviderDropdown();
+            render();
+            showToast('已刪除自訂課程');
+        }
+
+        // ==========================================
+        // 7. Export CSV
+        // ==========================================
+        function exportFilteredToCSV() {
+            const filtered = getFilteredCourses();
+            if (filtered.length === 0) {
+                showToast('目前沒有可匯出的課程資料');
+                return;
+            }
+            const headers = ['課程代碼', '課程名稱', '訓練類別', '課程分類', '訓練機構', '縣市', '上課地址', '開課日期', '結訓日期', '時數', '開課時段', '費用', '報名狀態', '聯絡電話', '報名網址'];
+            const escapeCSV = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+
+            const rows = filtered.map(c => [
+                c.code || '',
+                c.name,
+                c.type,
+                c.category,
+                c.provider,
+                c.county,
+                c.address,
+                formatDate(c.startDate),
+                formatDate(c.endDate),
+                c.hours,
+                c.schedule,
+                formatFee(c.fee),
+                c.status,
+                c.phone || '',
+                c.url
+            ].map(escapeCSV).join(','));
+
+            const csvContent = '\uFEFF' + [headers.map(escapeCSV).join(','), ...rows].join('\r\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const today = new Date().toISOString().slice(0, 10);
+            link.href = url;
+            link.setAttribute('download', `北區職安衛訓練課程清單_${today}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast(`已成功匯出 ${filtered.length} 筆課程至 CSV`);
+        }
+
+        // ==========================================
+        // 8. Reset Filters & Event Bindings
+        // ==========================================
+        function resetFilters() {
+            document.getElementById('filterKeyword').value = '';
+            document.getElementById('filterCounty').value = '';
+            document.getElementById('filterType').value = '';
+            document.getElementById('filterCategory').value = '';
+            document.getElementById('filterProvider').value = '';
+            document.getElementById('filterSchedule').value = '';
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterDateStart').value = '';
+            document.getElementById('filterDateEnd').value = '';
+            showOnlyBookmarks = false;
+            render();
+        }
+
+        function initEventListeners() {
+            ['filterKeyword', 'filterCounty', 'filterType', 'filterCategory', 'filterProvider', 'filterSchedule', 'filterStatus', 'filterDateStart', 'filterDateEnd']
+                .forEach(id => {
+                    const el = document.getElementById(id);
+                    el.addEventListener(id === 'filterKeyword' ? 'input' : 'change', render);
+                });
+
+            document.getElementById('btnResetFilters').addEventListener('click', resetFilters);
+            document.getElementById('btnEmptyReset').addEventListener('click', resetFilters);
+
+            document.getElementById('btnToggleBookmarks').addEventListener('click', () => {
+                showOnlyBookmarks = !showOnlyBookmarks;
+                render();
+            });
+            document.getElementById('btnClearBookmarkFilter').addEventListener('click', () => {
+                showOnlyBookmarks = false;
+                render();
+            });
+
+            const btnCard = document.getElementById('btnViewCard');
+            const btnTable = document.getElementById('btnViewTable');
+            btnCard.addEventListener('click', () => {
+                viewMode = 'card';
+                btnCard.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors bg-brand text-white';
+                btnTable.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100';
+                render();
+            });
+            btnTable.addEventListener('click', () => {
+                viewMode = 'table';
+                btnTable.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors bg-brand text-white';
+                btnCard.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100';
+                render();
+            });
+
+            document.getElementById('btnExportCSV').addEventListener('click', exportFilteredToCSV);
+
+            document.getElementById('detailModal').addEventListener('click', (e) => {
+                if (e.target.id === 'detailModal') closeDetailModal();
+            });
+
+            const addModal = document.getElementById('addModal');
+            document.getElementById('btnOpenAddModal').addEventListener('click', () => addModal.classList.remove('hidden'));
+            document.getElementById('btnCloseAddModal').addEventListener('click', () => addModal.classList.add('hidden'));
+            document.getElementById('btnCancelAddModal').addEventListener('click', () => addModal.classList.add('hidden'));
+            addModal.addEventListener('click', (e) => {
+                if (e.target.id === 'addModal') addModal.classList.add('hidden');
+            });
+
+            const cloudModal = document.getElementById('cloudModal');
+            document.getElementById('btnOpenCloudModal').addEventListener('click', () => {
+                document.getElementById('cloudCsvUrl').value = cloudCsvUrl;
+                document.getElementById('cloudGasUrl').value = cloudGasUrl;
+                cloudModal.classList.remove('hidden');
+                lucide.createIcons();
+            });
+            document.getElementById('btnCloseCloudModal').addEventListener('click', () => cloudModal.classList.add('hidden'));
+            cloudModal.addEventListener('click', (e) => {
+                if (e.target.id === 'cloudModal') cloudModal.classList.add('hidden');
+            });
+            document.getElementById('btnExportTemplateCSV').addEventListener('click', exportTemplateCSV);
+            document.getElementById('btnSyncNow').addEventListener('click', async () => {
+                cloudCsvUrl = document.getElementById('cloudCsvUrl').value.trim();
+                cloudGasUrl = document.getElementById('cloudGasUrl').value.trim();
+                localStorage.setItem(STORAGE_KEYS.CLOUD_CSV_URL, cloudCsvUrl);
+                localStorage.setItem(STORAGE_KEYS.CLOUD_GAS_URL, cloudGasUrl);
+                if (!cloudCsvUrl && !cloudGasUrl) {
+                    showToast('請先輸入 CSV 網址或 GAS 網址');
+                    return;
+                }
+                await syncFromCloud(true);
+            });
+            document.getElementById('btnResetCloudConfig').addEventListener('click', () => {
+                cloudCsvUrl = '';
+                cloudGasUrl = '';
+                localStorage.removeItem(STORAGE_KEYS.CLOUD_CSV_URL);
+                localStorage.removeItem(STORAGE_KEYS.CLOUD_GAS_URL);
+                document.getElementById('cloudCsvUrl').value = '';
+                document.getElementById('cloudGasUrl').value = '';
+                loadState();
+                populateProviderDropdown();
+                render();
+                updateCloudStatusUI('local', '');
+                showToast('已恢復為本機預設資料');
+            });
+
+            document.getElementById('addCourseForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const newCourse = normalizeCourse({
+                    id: 'custom-' + Date.now(),
+                    code: document.getElementById('newCode').value.trim() || 'CUSTOM',
+                    name: document.getElementById('newName').value.trim(),
+                    type: document.getElementById('newType').value,
+                    category: document.getElementById('newCategory').value,
+                    provider: document.getElementById('newProvider').value.trim(),
+                    county: document.getElementById('newCounty').value,
+                    address: document.getElementById('newAddress').value.trim(),
+                    startDate: document.getElementById('newStartDate').value,
+                    endDate: document.getElementById('newEndDate').value,
+                    hours: document.getElementById('newHours').value.trim() || '6小時',
+                    schedule: document.getElementById('newSchedule').value,
+                    fee: document.getElementById('newFee').value.trim() || '洽詢機構',
+                    status: document.getElementById('newStatus').value,
+                    phone: document.getElementById('newPhone').value.trim(),
+                    url: document.getElementById('newUrl').value.trim(),
+                    isCustom: true
+                });
+
+                if (cloudMode === 'gas' && cloudGasUrl) {
+                    try {
+                        await fetch(cloudGasUrl, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(newCourse)
+                        });
+                        courses = [newCourse, ...courses];
+                        showToast('已寫入 Google 試算表並加入清單');
+                    } catch (err) {
+                        console.error('GAS POST failed:', err);
+                        saveCustomCourse(newCourse);
+                        showToast('雲端寫入失敗，已暫存至本機瀏覽器');
+                    }
+                } else {
+                    saveCustomCourse(newCourse);
+                    showToast('已成功新增自訂課程');
+                }
+
+                populateProviderDropdown();
+                e.target.reset();
+                addModal.classList.add('hidden');
+                render();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateBookmarkBadge();
+            populateProviderDropdown();
+            initEventListeners();
+            render();
+            if (cloudGasUrl || cloudCsvUrl) {
+                syncFromCloud(false);
+            }
+        });
+    </script>
+</body>
+</html>
